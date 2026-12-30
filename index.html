@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Residence: Interactive 3D Concept | Mohamed Omar</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css?v=5">
+<script type="importmap">{"imports":{"three":"./three.js"}}</script>
+</head>
+<body class="gate">
+<canvas id="gl" aria-label="مشهد ثلاثي الأبعاد للكمباوند والشقة"></canvas>
+<picture id="still"><source media="(max-aspect-ratio:4/5)" srcset="gate_p.webp"><img src="gate_l.webp" alt="" fetchpriority="high"></picture><video id="film" playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+<div id="tags"></div>
+<header>
+  <div class="name"><b dir="ltr">The Residence</b><span>تصوّر من عمل محمد عمر</span></div>
+  <div class="sky" role="group" aria-label="وقت اليوم"><button data-t="day" aria-pressed="false">صبح</button><button data-t="sunset" aria-pressed="false">غروب</button><button data-t="night" aria-pressed="true">ليل</button><button id="snd" aria-pressed="true">الصوت</button></div>
+</header>
+
+<section id="gate">
+  <h1 dir="ltr">The Residence</h1>
+  <p>انزل من فوق السحاب، لف حوالين العمارة، وادخل شقتك.</p>
+  <button class="go" id="start">ابدأ الجولة</button>
+</section>
+
+<aside id="host" hidden aria-label="مضيفة افتراضية"><i id="bust" hidden><canvas width="576" height="1008"></canvas></i><div><p id="say" aria-live="polite"></p><div class="row" id="acts"></div></div></aside>
+
+<section id="outUi" hidden>
+  <h2>اختار دورك</h2>
+  <div class="floors" id="floors" role="group" aria-label="الأدوار"></div>
+  <p id="info"></p>
+  <div class="row"><button class="go" id="enter">ادخل الشقة</button><button class="alt" id="planOut">المخطط بالمقاسات</button></div>
+  <div class="places" id="places"></div>
+</section>
+
+<section id="yardUi" hidden><div class="where"><b id="spot"></b><span>امشي براحتك</span></div><div class="rooms" id="places2"></div></section>
+
+<section id="inUi" hidden>
+  <div class="plan"><canvas id="map" width="420" height="366" aria-label="خريطة الشقة"></canvas></div>
+  <div class="where"><b id="room"></b><span id="size"></span></div>
+  <div class="rooms" id="rooms" role="group" aria-label="أوض الشقة"></div>
+  <nav class="dock" aria-label="تحكم في الشقة"><button id="tour" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l10.500-6.500Z"/></svg><b>جولة</b></button><button id="lamp" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.600 10.800c.700.600 1.100 1.300 1.100 2.200h5c0-.900.400-1.600 1.100-2.200A6 6 0 0 0 12 3Z"/></svg><b>النور</b></button><button id="dark" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16M5 4v15c2.500 0 4-2 4.500-5.500S10.500 7 10.500 4M19 4v15c-2.500 0-4-2-4.500-5.500S13.500 7 13.500 4"/></svg><b>ضلمة</b></button><i></i><button id="decor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11v6H5ZM16 7h3v5h-7v3M10.500 15h3v6h-3Z"/></svg><b>الديكور</b></button><button id="dim" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18v6H3ZM7 9v3M11 9v3M15 9v3M19 9v3"/></svg><b>المقاسات</b></button><button id="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4ZM4 11h8M12 4v4M12 11v9M16 11h4"/></svg><b>المخطط</b></button><i></i><button id="exit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h5v16h-5M4 12h10M10.500 8 14 12l-3.500 4"/></svg><b>برّه</b></button></nav>
+</section>
+
+<div id="stick" hidden aria-hidden="true"><i></i></div>
+
+<section id="topUi" hidden><div class="sum"><b>الشقة 140 متر</b><span>3 أوض، حمامين، ريسبشن وسفرة، مطبخ مفتوح، وبلكونة 13 متر. السقف 3.10 متر.</span></div><button class="go" id="topBack">انزل الشقة</button></section>
+
+<p class="hint" id="hint" role="status"></p>
+<div id="vig"></div>
+<canvas id="fade"></canvas>
+<footer>الواجهة والتقسيمة والفرش تصوّر تخيلي. تصميم وبرمجة محمد عمر</footer>
+<div id="load"><i><u id="pr"></u></i><span id="msg">بنجهّز الجولة</span></div>
+<script type="module" src="main.js?v=5"></script>
+</body>
+</html>

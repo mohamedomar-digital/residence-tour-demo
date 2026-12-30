@@ -1,0 +1,1 @@
+import*as iza from"three";export const U={uTime:{value:0},uNight:{value:0},uWL:{value:Array.from({length:8},()=>new iza.Vector4(0,-50,0,0))},uExt:{value:1},uSl:{value:new iza.Vector2(.87,1.02)},uKd:{value:new iza.Vector3(1,1,1)},uKdi:{value:new iza.Vector3(1,1,1)},uKl:{value:0},uKi:{value:.3},uKm:{value:.8},uWind:{value:new iza.Vector3}};
